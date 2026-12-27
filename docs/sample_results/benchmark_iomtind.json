@@ -1,0 +1,199 @@
+{
+  "FULL": {
+    "features": 14,
+    "binary_accuracy": 0.9513,
+    "detection_rate": 0.9515,
+    "false_alarm_rate": 0.0489,
+    "multiclass_accuracy": 0.9353,
+    "macro_f1": 0.9304,
+    "per_class_recall": {
+      "BENIGN": 0.9511,
+      "DOS": 0.9783,
+      "MITM": 0.8489,
+      "BOTNET": 0.9217
+    },
+    "latency_ms_p50": 0.055,
+    "latency_ms_p95": 0.1098,
+    "batch_rows_per_s": 446239,
+    "confusion": {
+      "labels": [
+        "BENIGN",
+        "DOS",
+        "MITM",
+        "BOTNET"
+      ],
+      "matrix": [
+        [
+          1284,
+          0,
+          46,
+          15
+        ],
+        [
+          1,
+          587,
+          0,
+          12
+        ],
+        [
+          52,
+          0,
+          382,
+          7
+        ],
+        [
+          27,
+          6,
+          11,
+          553
+        ]
+      ]
+    },
+    "size_kb": 887.9,
+    "spec": {
+      "n_features": null,
+      "n_estimators": 300,
+      "num_leaves": 63
+    },
+    "envelope": {
+      "max_p95_ms": 20.0,
+      "max_size_kb": 20000,
+      "met": true,
+      "attempt": 1
+    },
+    "load_rss_delta_kb": 288.0
+  },
+  "REDUCED": {
+    "features": 14,
+    "binary_accuracy": 0.9537,
+    "detection_rate": 0.9552,
+    "false_alarm_rate": 0.0481,
+    "multiclass_accuracy": 0.9387,
+    "macro_f1": 0.9342,
+    "per_class_recall": {
+      "BENIGN": 0.9519,
+      "DOS": 0.9767,
+      "MITM": 0.8578,
+      "BOTNET": 0.9317
+    },
+    "latency_ms_p50": 0.0494,
+    "latency_ms_p95": 0.0965,
+    "batch_rows_per_s": 456042,
+    "confusion": {
+      "labels": [
+        "BENIGN",
+        "DOS",
+        "MITM",
+        "BOTNET"
+      ],
+      "matrix": [
+        [
+          1285,
+          0,
+          44,
+          14
+        ],
+        [
+          1,
+          586,
+          0,
+          13
+        ],
+        [
+          49,
+          0,
+          386,
+          8
+        ],
+        [
+          24,
+          6,
+          9,
+          559
+        ]
+      ]
+    },
+    "size_kb": 497.0,
+    "spec": {
+      "n_features": 15,
+      "n_estimators": 120,
+      "num_leaves": 31
+    },
+    "envelope": {
+      "max_p95_ms": 5.0,
+      "max_size_kb": 3000,
+      "met": true,
+      "attempt": 1
+    },
+    "load_rss_delta_kb": 0.0
+  },
+  "MINIMAL": {
+    "features": 8,
+    "binary_accuracy": 0.941,
+    "detection_rate": 0.9248,
+    "false_alarm_rate": 0.0393,
+    "multiclass_accuracy": 0.9213,
+    "macro_f1": 0.9139,
+    "per_class_recall": {
+      "BENIGN": 0.9607,
+      "DOS": 0.9767,
+      "MITM": 0.7911,
+      "BOTNET": 0.875
+    },
+    "latency_ms_p50": 0.0051,
+    "latency_ms_p95": 0.0089,
+    "batch_rows_per_s": 8700191,
+    "confusion": {
+      "labels": [
+        "BENIGN",
+        "DOS",
+        "MITM",
+        "BOTNET"
+      ],
+      "matrix": [
+        [
+          1297,
+          0,
+          31,
+          9
+        ],
+        [
+          1,
+          586,
+          0,
+          13
+        ],
+        [
+          82,
+          0,
+          356,
+          10
+        ],
+        [
+          41,
+          11,
+          18,
+          525
+        ]
+      ]
+    },
+    "size_kb": 8.7,
+    "spec": {
+      "n_features": 8,
+      "max_depth": 6
+    },
+    "envelope": {
+      "max_p95_ms": 1.0,
+      "max_size_kb": 200,
+      "met": true,
+      "attempt": 1
+    },
+    "load_rss_delta_kb": 0.0
+  },
+  "FAILSAFE_rules": {
+    "rules": 3,
+    "detection_rate": 0.7879,
+    "false_alarm_rate": 0.0126,
+    "binary_accuracy": 0.8777
+  }
+}

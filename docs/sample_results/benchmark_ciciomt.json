@@ -1,0 +1,283 @@
+{
+  "FULL": {
+    "features": 44,
+    "binary_accuracy": 0.9918,
+    "detection_rate": 0.9964,
+    "false_alarm_rate": 0.032,
+    "multiclass_accuracy": 0.7933,
+    "macro_f1": 0.8582,
+    "per_class_recall": {
+      "BENIGN": 0.968,
+      "DOS": 0.4861,
+      "DDOS": 0.8116,
+      "SPOOFING": 0.9653,
+      "RECON": 0.9588,
+      "MQTT": 0.9662
+    },
+    "latency_ms_p50": 0.0766,
+    "latency_ms_p95": 0.162,
+    "batch_rows_per_s": 650050,
+    "confusion": {
+      "labels": [
+        "BENIGN",
+        "DOS",
+        "DDOS",
+        "SPOOFING",
+        "RECON",
+        "MQTT"
+      ],
+      "matrix": [
+        [
+          1877,
+          10,
+          38,
+          0,
+          0,
+          13
+        ],
+        [
+          29,
+          1414,
+          1429,
+          3,
+          19,
+          15
+        ],
+        [
+          7,
+          772,
+          3541,
+          29,
+          13,
+          1
+        ],
+        [
+          0,
+          3,
+          13,
+          585,
+          0,
+          5
+        ],
+        [
+          0,
+          16,
+          5,
+          0,
+          814,
+          14
+        ],
+        [
+          0,
+          14,
+          14,
+          9,
+          8,
+          1288
+        ]
+      ]
+    },
+    "size_kb": 1249.3,
+    "spec": {
+      "n_features": null,
+      "n_estimators": 300,
+      "num_leaves": 63
+    },
+    "envelope": {
+      "max_p95_ms": 20.0,
+      "max_size_kb": 20000,
+      "met": true,
+      "attempt": 1
+    },
+    "load_rss_delta_kb": 0.0
+  },
+  "REDUCED": {
+    "features": 15,
+    "binary_accuracy": 0.9917,
+    "detection_rate": 0.9964,
+    "false_alarm_rate": 0.0325,
+    "multiclass_accuracy": 0.7963,
+    "macro_f1": 0.8596,
+    "per_class_recall": {
+      "BENIGN": 0.9675,
+      "DOS": 0.4936,
+      "DDOS": 0.816,
+      "SPOOFING": 0.9637,
+      "RECON": 0.9588,
+      "MQTT": 0.964
+    },
+    "latency_ms_p50": 0.075,
+    "latency_ms_p95": 0.2081,
+    "batch_rows_per_s": 920107,
+    "confusion": {
+      "labels": [
+        "BENIGN",
+        "DOS",
+        "DDOS",
+        "SPOOFING",
+        "RECON",
+        "MQTT"
+      ],
+      "matrix": [
+        [
+          1876,
+          9,
+          40,
+          0,
+          0,
+          13
+        ],
+        [
+          29,
+          1436,
+          1407,
+          3,
+          18,
+          16
+        ],
+        [
+          7,
+          747,
+          3560,
+          29,
+          13,
+          7
+        ],
+        [
+          0,
+          2,
+          15,
+          584,
+          0,
+          5
+        ],
+        [
+          0,
+          11,
+          9,
+          0,
+          814,
+          15
+        ],
+        [
+          0,
+          18,
+          14,
+          9,
+          7,
+          1285
+        ]
+      ]
+    },
+    "size_kb": 821.8,
+    "spec": {
+      "n_features": 15,
+      "n_estimators": 120,
+      "num_leaves": 31
+    },
+    "envelope": {
+      "max_p95_ms": 5.0,
+      "max_size_kb": 3000,
+      "met": true,
+      "attempt": 1
+    },
+    "load_rss_delta_kb": 0.0
+  },
+  "MINIMAL": {
+    "features": 8,
+    "binary_accuracy": 0.9902,
+    "detection_rate": 0.995,
+    "false_alarm_rate": 0.0346,
+    "multiclass_accuracy": 0.7504,
+    "macro_f1": 0.8179,
+    "per_class_recall": {
+      "BENIGN": 0.9654,
+      "DOS": 0.6363,
+      "DDOS": 0.6225,
+      "SPOOFING": 0.9109,
+      "RECON": 0.8869,
+      "MQTT": 0.9452
+    },
+    "latency_ms_p50": 0.0053,
+    "latency_ms_p95": 0.0123,
+    "batch_rows_per_s": 17396460,
+    "confusion": {
+      "labels": [
+        "BENIGN",
+        "DOS",
+        "DDOS",
+        "SPOOFING",
+        "RECON",
+        "MQTT"
+      ],
+      "matrix": [
+        [
+          1872,
+          18,
+          30,
+          0,
+          3,
+          15
+        ],
+        [
+          29,
+          1851,
+          881,
+          4,
+          86,
+          58
+        ],
+        [
+          8,
+          1543,
+          2716,
+          26,
+          25,
+          45
+        ],
+        [
+          3,
+          5,
+          11,
+          552,
+          29,
+          6
+        ],
+        [
+          8,
+          38,
+          4,
+          24,
+          753,
+          17
+        ],
+        [
+          2,
+          35,
+          12,
+          9,
+          15,
+          1260
+        ]
+      ]
+    },
+    "size_kb": 9.6,
+    "spec": {
+      "n_features": 8,
+      "max_depth": 6
+    },
+    "envelope": {
+      "max_p95_ms": 1.0,
+      "max_size_kb": 200,
+      "met": true,
+      "attempt": 1
+    },
+    "load_rss_delta_kb": 0.0
+  },
+  "FAILSAFE_rules": {
+    "rules": 5,
+    "detection_rate": 0.6887,
+    "false_alarm_rate": 0.0072,
+    "binary_accuracy": 0.7378
+  }
+}

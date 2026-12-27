@@ -1,0 +1,50 @@
+# Gateway configuration (design Table VII). Values are STARTING POINTS and are
+# meant to be tuned from on-device benchmarks, not assumed.
+
+gateway:
+  latency_budget_ms: 100        # B: end-to-end detection budget per flow window
+  window_packets: 10            # packets that close one flow window in replay mode
+  slow_queue_max: 5000          # bounded queue between fast and slow path
+
+fast_path:
+  rate_limit_pps: 300           # per-source token-bucket refill rate
+  burst: 600                    # token-bucket capacity
+  allowed_protocols: [TCP, UDP, MQTT, ICMP, ARP, HTTP, HTTPS, DNS, DHCP, IGMP, OTHER]
+  min_packet_bytes: 20
+  max_packet_bytes: 1600
+  vitals:                       # plausibility ranges for MQTT telemetry
+    heart_rate: [25, 250]
+    spo2: [50, 100]
+    temp_c: [30, 43]
+  hmac_key: null                # set a key to enable message authentication
+
+monitor:
+  interval_s: 1.0               # Δt
+  theta_hi: 80                  # CPU % that steps the tier DOWN
+  theta_lo: 60                  # CPU % that steps the tier UP
+  r_min: 15                     # free-RAM % floor that steps DOWN
+  r_ok: 30                      # free-RAM % needed to step UP
+  dwell_s: 5                    # condition must hold this long
+  p95_window: 200               # detections used for the p95 latency check
+
+response:
+  tau: 0.5                      # attack-score threshold
+  K: 3                          # consecutive windows above tau before acting
+  alpha: 0.5                    # EWMA weight
+  restrict_seconds: 30          # quarantine time for a non-critical source
+  critical_devices: [ecg-01, ecg-02, infusion-01, infusion-02, spo2-01]
+
+explainer:
+  enabled: true
+  top_k: 5
+  max_per_second: 5             # cap so explanations never overload the node
+
+detector:
+  models_dir: models
+  attack_threshold: 0.5
+
+# Per-tier envelopes used when building the tiers (design Fig. 4)
+tiers:
+  FULL:    {max_p95_ms: 20.0, max_size_kb: 20000}
+  REDUCED: {max_p95_ms: 5.0,  max_size_kb: 3000}
+  MINIMAL: {max_p95_ms: 1.0,  max_size_kb: 200}

@@ -1,0 +1,35 @@
+# Python
+__pycache__/
+*.py[cod]
+*.egg-info/
+.venv/
+venv/
+.pytest_cache/
+.ruff_cache/
+.coverage
+htmlcov/
+build/
+dist/
+
+# Generated data, models and run outputs (regenerate with `iomt-ids demo`)
+data/*
+!data/README.md
+models/*
+!models/.gitkeep
+reports/runs/
+reports/evidence/
+reports/figures/
+reports/*.html
+reports/*.json
+reports/*.txt
+
+# OS / editors
+.DS_Store
+Thumbs.db
+.vscode/
+.idea/
+
+# Personal report files and local test output
+Report/
+.coverage
+reports/live/

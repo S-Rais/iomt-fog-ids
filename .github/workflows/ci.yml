@@ -1,0 +1,30 @@
+name: CI
+
+on:
+  push:
+    branches: [main]
+  pull_request:
+
+jobs:
+  test:
+    runs-on: ubuntu-latest
+    strategy:
+      matrix:
+        python-version: ["3.10", "3.12"]
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: ${{ matrix.python-version }}
+          cache: pip
+      - name: Install
+        run: pip install -e ".[dev]"
+      - name: Lint
+        run: ruff check src tests --select E,F --ignore E501,E701,E702,E731
+      - name: Tests
+        run: pytest -q
+      - name: Smoke run (synthetic data, short scenario)
+        run: |
+          iomt-ids synth --rows 8000 --test-rows 2000 --ind-rows 3000
+          iomt-ids train --dataset ciciomt --data data/synthetic/ciciomt2024
+          iomt-ids simulate --scenario S2 --mode tiered --duration 8

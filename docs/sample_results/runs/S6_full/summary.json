@@ -1,0 +1,270 @@
+{
+  "meta": {
+    "scenario": "S6",
+    "title": "Forced overload (CPU hog) + compromised critical device",
+    "model_set": "ciciomt",
+    "duration_s": 30.0,
+    "synthetic_data": true,
+    "seed": 0,
+    "started": "2026-10-26 15:07:09",
+    "notes": "Busy threads steal CPU/GIL from 30% to 70% of the run; infusion-02 is patient-critical and compromised.",
+    "checks": [
+      "FAILSAFE entered and recovered",
+      "zero patient-critical packets dropped"
+    ],
+    "mode": "full",
+    "budget_ms": 100.0
+  },
+  "fast_path": {
+    "packets_in": 70497,
+    "forwarded": 20095,
+    "forwarded_with_alert": 7146,
+    "held": 50402,
+    "held_reasons": {
+      "quarantined": 50402,
+      "rate_limit": 7146
+    },
+    "benign_packets_held": 0,
+    "benign_packets_in": 7567,
+    "benign_held_reasons": {},
+    "critical_forwarded": 16210,
+    "critical_held": 0,
+    "critical_failed_checks_forwarded_anyway": 7146,
+    "fwd_latency_us_p50": 2.25,
+    "fwd_latency_us_p95": 50.05,
+    "fwd_latency_us_p99": 67.78,
+    "fwd_latency_us_max": 8643.26
+  },
+  "detection": {
+    "windows": 7049,
+    "binary_detection_rate": 0.9949,
+    "false_alarm_rate": 0.0331,
+    "binary_accuracy": 0.9919,
+    "multiclass_accuracy": 0.6787,
+    "per_class": {
+      "BENIGN": {
+        "windows": 756,
+        "recall": 0.9669,
+        "detected_as_attack": null
+      },
+      "DDOS": {
+        "windows": 3150,
+        "recall": 0.8067,
+        "detected_as_attack": 0.9997
+      },
+      "DOS": {
+        "windows": 3143,
+        "recall": 0.4811,
+        "detected_as_attack": 0.9901
+      }
+    },
+    "lag_ms_p50": 1944.286,
+    "lag_ms_p95": 9082.324,
+    "lag_ms_p99": 9657.602,
+    "lag_ms_max": 9797.01,
+    "deadline_miss_rate": 0.7437,
+    "inference_ms_p50": 0.4442,
+    "windows_by_tier": {
+      "FULL": 7049
+    },
+    "windows_by_path": {
+      "ml": 7049
+    },
+    "windows_dropped_queue_full": 0,
+    "windows_unprocessed_at_stop": 0
+  },
+  "response": {
+    "alerts": 5,
+    "restricted": 4,
+    "alert_only_patient_critical": 1,
+    "alerts_on_benign_truth": 0,
+    "explained": 5
+  },
+  "resources": {
+    "cpu_mean": 32.8,
+    "cpu_max": 53.8,
+    "samples": 28,
+    "tier_switches": 0,
+    "switch_log": []
+  },
+  "run": {
+    "elapsed_s": 30.0,
+    "server_received": 20095,
+    "explanations_done": 5,
+    "explanations_skipped_rate_limit": 0,
+    "watch_events": 898,
+    "repeat_alerts_suppressed": 420,
+    "final_tier": "FULL",
+    "explainer_warmup_ms": 674.9
+  },
+  "timeline": [
+    {
+      "t": 0.0,
+      "cpu": 5.5,
+      "p95_ms": 2.1,
+      "queue": 0
+    },
+    {
+      "t": 1.0,
+      "cpu": 5.5,
+      "p95_ms": 1.81,
+      "queue": 0
+    },
+    {
+      "t": 2.0,
+      "cpu": 5.5,
+      "p95_ms": 2.01,
+      "queue": 0
+    },
+    {
+      "t": 3.0,
+      "cpu": 6.0,
+      "p95_ms": 1.96,
+      "queue": 0
+    },
+    {
+      "t": 4.01,
+      "cpu": 17.9,
+      "p95_ms": 1.95,
+      "queue": 1
+    },
+    {
+      "t": 5.01,
+      "cpu": 24.9,
+      "p95_ms": 1.94,
+      "queue": 0
+    },
+    {
+      "t": 6.01,
+      "cpu": 26.5,
+      "p95_ms": 15.94,
+      "queue": 0
+    },
+    {
+      "t": 7.01,
+      "cpu": 27.4,
+      "p95_ms": 2.32,
+      "queue": 0
+    },
+    {
+      "t": 8.02,
+      "cpu": 29.1,
+      "p95_ms": 2.3,
+      "queue": 3
+    },
+    {
+      "t": 9.21,
+      "cpu": 47.4,
+      "p95_ms": 241.89,
+      "queue": 65
+    },
+    {
+      "t": 10.28,
+      "cpu": 51.1,
+      "p95_ms": 732.23,
+      "queue": 264
+    },
+    {
+      "t": 11.29,
+      "cpu": 50.5,
+      "p95_ms": 1582.31,
+      "queue": 263
+    },
+    {
+      "t": 12.5,
+      "cpu": 46.7,
+      "p95_ms": 2510.13,
+      "queue": 425
+    },
+    {
+      "t": 13.54,
+      "cpu": 46.7,
+      "p95_ms": 3300.35,
+      "queue": 667
+    },
+    {
+      "t": 14.72,
+      "cpu": 50.8,
+      "p95_ms": 4522.44,
+      "queue": 672
+    },
+    {
+      "t": 15.87,
+      "cpu": 47.7,
+      "p95_ms": 5560.14,
+      "queue": 688
+    },
+    {
+      "t": 17.02,
+      "cpu": 51.8,
+      "p95_ms": 5885.7,
+      "queue": 685
+    },
+    {
+      "t": 18.22,
+      "cpu": 49.0,
+      "p95_ms": 5986.31,
+      "queue": 690
+    },
+    {
+      "t": 19.31,
+      "cpu": 50.8,
+      "p95_ms": 7027.3,
+      "queue": 688
+    },
+    {
+      "t": 20.4,
+      "cpu": 51.0,
+      "p95_ms": 7960.91,
+      "queue": 1314
+    },
+    {
+      "t": 21.44,
+      "cpu": 53.8,
+      "p95_ms": 9055.17,
+      "queue": 2938
+    },
+    {
+      "t": 22.45,
+      "cpu": 53.3,
+      "p95_ms": 6288.4,
+      "queue": 3395
+    },
+    {
+      "t": 23.46,
+      "cpu": 51.9,
+      "p95_ms": 2019.61,
+      "queue": 1419
+    },
+    {
+      "t": 24.46,
+      "cpu": 45.4,
+      "p95_ms": 353.54,
+      "queue": 0
+    },
+    {
+      "t": 25.46,
+      "cpu": 6.0,
+      "p95_ms": 253.39,
+      "queue": 0
+    },
+    {
+      "t": 26.46,
+      "cpu": 5.0,
+      "p95_ms": 183.98,
+      "queue": 0
+    },
+    {
+      "t": 27.46,
+      "cpu": 5.5,
+      "p95_ms": 113.29,
+      "queue": 0
+    },
+    {
+      "t": 28.46,
+      "cpu": 5.0,
+      "p95_ms": 45.12,
+      "queue": 0
+    }
+  ]
+}

@@ -1,0 +1,26 @@
+IoMT Fog-Node IDS v0.7.0
+[done] S1  tiered   31.7s  pkts= 24750  windows= 2475  DR=0.0  FAR=0.0356  lag_p95=2.023ms  switches=0
+[done] S1  full     30.9s  pkts= 24735  windows= 2473  DR=0.0  FAR=0.0356  lag_p95=2.065ms  switches=0
+[done] S1  noids    30.1s  pkts= 24750  windows=    0  DR=-  FAR=-  lag_p95=-ms  switches=0
+[done] S2  tiered   30.9s  pkts= 52499  windows= 5249  DR=0.994  FAR=0.0372  lag_p95=2.616ms  switches=0
+[done] S2  full     31.1s  pkts= 52499  windows= 5249  DR=0.994  FAR=0.0372  lag_p95=2.496ms  switches=0
+[done] S2  noids    30.1s  pkts= 52499  windows=    0  DR=-  FAR=-  lag_p95=-ms  switches=0
+[done] S3  tiered   30.6s  pkts= 12900  windows= 1290  DR=1.0  FAR=0.0392  lag_p95=2.784ms  switches=0
+[done] S3  full     30.8s  pkts= 12900  windows= 1290  DR=1.0  FAR=0.0392  lag_p95=2.606ms  switches=0
+[done] S3  noids    30.1s  pkts= 12899  windows=    0  DR=-  FAR=-  lag_p95=-ms  switches=0
+[done] S4  tiered   30.9s  pkts= 11099  windows= 1109  DR=1.0  FAR=0.0285  lag_p95=1.667ms  switches=0
+[done] S4  full     30.8s  pkts= 11099  windows= 1109  DR=1.0  FAR=0.0285  lag_p95=1.687ms  switches=0
+[done] S4  noids    30.1s  pkts= 11100  windows=    0  DR=-  FAR=-  lag_p95=-ms  switches=0
+[done] S5  tiered   30.6s  pkts= 18299  windows= 1829  DR=0.9462  FAR=0.0453  lag_p95=2.141ms  switches=0
+[done] S5  full     30.6s  pkts= 18299  windows= 1829  DR=0.9462  FAR=0.0453  lag_p95=2.11ms  switches=0
+[done] S5  noids    30.1s  pkts= 18299  windows=    0  DR=-  FAR=-  lag_p95=-ms  switches=0
+[done] S6  tiered   30.9s  pkts= 70446  windows= 7044  DR=0.8984  FAR=0.0317  lag_p95=48.995ms  switches=6
+[done] S6  full     30.9s  pkts= 70497  windows= 7049  DR=0.9949  FAR=0.0331  lag_p95=9082.324ms  switches=0
+[done] S6  noids    30.1s  pkts= 70496  windows=    0  DR=-  FAR=-  lag_p95=-ms  switches=0
+
+all runs in reports/runs; build the report with `iomt-ids report`
+
+# S1 re-run after the BUG-08 fix (detection rate undefined without attacks):
+[done] S1  tiered   31.8s  pkts= 24749  windows= 2474  DR=None  FAR=0.0356  lag_p95=2.25ms  switches=0
+[done] S1  full     30.8s  pkts= 24750  windows= 2475  DR=None  FAR=0.0356  lag_p95=2.285ms  switches=0
+[done] S1  noids    30.1s  pkts= 24751  windows=    0  DR=-  FAR=-  lag_p95=-ms  switches=0

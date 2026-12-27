@@ -1,0 +1,285 @@
+{
+  "meta": {
+    "scenario": "S5",
+    "title": "Botnet and MITM (IoMT-IND2026 model set)",
+    "model_set": "iomtind",
+    "duration_s": 30.0,
+    "synthetic_data": true,
+    "seed": 0,
+    "started": "2026-10-26 15:05:38",
+    "notes": "Separate model set; results reported separately, never merged.",
+    "checks": [
+      "botnet and MITM recall reported"
+    ],
+    "mode": "full",
+    "budget_ms": 100.0
+  },
+  "fast_path": {
+    "packets_in": 18299,
+    "forwarded": 7639,
+    "forwarded_with_alert": 0,
+    "held": 10660,
+    "held_reasons": {
+      "quarantined": 10660
+    },
+    "benign_packets_held": 0,
+    "benign_packets_in": 7519,
+    "benign_held_reasons": {},
+    "critical_forwarded": 3629,
+    "critical_held": 0,
+    "critical_failed_checks_forwarded_anyway": 0,
+    "fwd_latency_us_p50": 21.41,
+    "fwd_latency_us_p95": 72.43,
+    "fwd_latency_us_p99": 102.66,
+    "fwd_latency_us_max": 2553.55
+  },
+  "detection": {
+    "windows": 1829,
+    "binary_detection_rate": 0.9462,
+    "false_alarm_rate": 0.0453,
+    "binary_accuracy": 0.9497,
+    "multiclass_accuracy": 0.9355,
+    "per_class": {
+      "BENIGN": {
+        "windows": 751,
+        "recall": 0.9547,
+        "detected_as_attack": null
+      },
+      "BOTNET": {
+        "windows": 531,
+        "recall": 0.936,
+        "detected_as_attack": 0.9567
+      },
+      "DOS": {
+        "windows": 215,
+        "recall": 0.9814,
+        "detected_as_attack": 1.0
+      },
+      "MITM": {
+        "windows": 332,
+        "recall": 0.8614,
+        "detected_as_attack": 0.8946
+      }
+    },
+    "lag_ms_p50": 0.967,
+    "lag_ms_p95": 2.11,
+    "lag_ms_p99": 6.249,
+    "lag_ms_max": 74.597,
+    "deadline_miss_rate": 0.0,
+    "inference_ms_p50": 0.7664,
+    "windows_by_tier": {
+      "FULL": 1829
+    },
+    "windows_by_path": {
+      "ml": 1829
+    },
+    "windows_dropped_queue_full": 0,
+    "windows_unprocessed_at_stop": 0
+  },
+  "response": {
+    "alerts": 4,
+    "restricted": 4,
+    "alert_only_patient_critical": 0,
+    "alerts_on_benign_truth": 0,
+    "explained": 4
+  },
+  "resources": {
+    "cpu_mean": 7.6,
+    "cpu_max": 10.0,
+    "samples": 30,
+    "tier_switches": 0,
+    "switch_log": []
+  },
+  "run": {
+    "elapsed_s": 30.0,
+    "server_received": 7639,
+    "explanations_done": 4,
+    "explanations_skipped_rate_limit": 0,
+    "watch_events": 36,
+    "repeat_alerts_suppressed": 0,
+    "final_tier": "FULL",
+    "explainer_warmup_ms": 387.4
+  },
+  "timeline": [
+    {
+      "t": 0.0,
+      "cpu": 5.0,
+      "p95_ms": 1.2,
+      "queue": 0
+    },
+    {
+      "t": 1.0,
+      "cpu": 5.5,
+      "p95_ms": 1.33,
+      "queue": 0
+    },
+    {
+      "t": 2.0,
+      "cpu": 4.5,
+      "p95_ms": 2.35,
+      "queue": 0
+    },
+    {
+      "t": 3.01,
+      "cpu": 5.5,
+      "p95_ms": 2.76,
+      "queue": 0
+    },
+    {
+      "t": 4.01,
+      "cpu": 5.0,
+      "p95_ms": 2.04,
+      "queue": 0
+    },
+    {
+      "t": 5.01,
+      "cpu": 6.0,
+      "p95_ms": 1.52,
+      "queue": 0
+    },
+    {
+      "t": 6.01,
+      "cpu": 10.0,
+      "p95_ms": 2.16,
+      "queue": 0
+    },
+    {
+      "t": 7.01,
+      "cpu": 8.5,
+      "p95_ms": 1.95,
+      "queue": 0
+    },
+    {
+      "t": 8.01,
+      "cpu": 9.5,
+      "p95_ms": 2.05,
+      "queue": 0
+    },
+    {
+      "t": 9.01,
+      "cpu": 9.5,
+      "p95_ms": 2.04,
+      "queue": 0
+    },
+    {
+      "t": 10.01,
+      "cpu": 9.5,
+      "p95_ms": 2.04,
+      "queue": 0
+    },
+    {
+      "t": 11.02,
+      "cpu": 9.0,
+      "p95_ms": 2.45,
+      "queue": 0
+    },
+    {
+      "t": 12.02,
+      "cpu": 9.0,
+      "p95_ms": 2.73,
+      "queue": 0
+    },
+    {
+      "t": 13.02,
+      "cpu": 8.5,
+      "p95_ms": 1.79,
+      "queue": 0
+    },
+    {
+      "t": 14.02,
+      "cpu": 8.5,
+      "p95_ms": 1.75,
+      "queue": 0
+    },
+    {
+      "t": 15.02,
+      "cpu": 9.5,
+      "p95_ms": 1.75,
+      "queue": 0
+    },
+    {
+      "t": 16.02,
+      "cpu": 8.5,
+      "p95_ms": 1.78,
+      "queue": 0
+    },
+    {
+      "t": 17.02,
+      "cpu": 9.0,
+      "p95_ms": 1.66,
+      "queue": 0
+    },
+    {
+      "t": 18.02,
+      "cpu": 8.5,
+      "p95_ms": 1.86,
+      "queue": 0
+    },
+    {
+      "t": 19.02,
+      "cpu": 9.5,
+      "p95_ms": 2.89,
+      "queue": 0
+    },
+    {
+      "t": 20.03,
+      "cpu": 9.0,
+      "p95_ms": 5.72,
+      "queue": 0
+    },
+    {
+      "t": 21.03,
+      "cpu": 9.0,
+      "p95_ms": 2.5,
+      "queue": 0
+    },
+    {
+      "t": 22.03,
+      "cpu": 9.5,
+      "p95_ms": 6.28,
+      "queue": 0
+    },
+    {
+      "t": 23.03,
+      "cpu": 9.5,
+      "p95_ms": 3.06,
+      "queue": 0
+    },
+    {
+      "t": 24.03,
+      "cpu": 5.5,
+      "p95_ms": 3.06,
+      "queue": 0
+    },
+    {
+      "t": 25.03,
+      "cpu": 5.0,
+      "p95_ms": 3.06,
+      "queue": 0
+    },
+    {
+      "t": 26.03,
+      "cpu": 5.5,
+      "p95_ms": 2.02,
+      "queue": 0
+    },
+    {
+      "t": 27.03,
+      "cpu": 5.5,
+      "p95_ms": 1.82,
+      "queue": 0
+    },
+    {
+      "t": 28.04,
+      "cpu": 5.5,
+      "p95_ms": 1.74,
+      "queue": 0
+    },
+    {
+      "t": 29.04,
+      "cpu": 6.0,
+      "p95_ms": 1.74,
+      "queue": 0
+    }
+  ]
+}

@@ -1,0 +1,63 @@
+{
+  "meta": {
+    "scenario": "S1",
+    "title": "Benign load at rising rate",
+    "model_set": "ciciomt",
+    "duration_s": 30.0,
+    "synthetic_data": true,
+    "seed": 0,
+    "started": "2026-10-26 15:09:45",
+    "notes": "False alarms and overhead with no attack; rate ramps 150 -> 1500 pps.",
+    "checks": [
+      "no benign packet held by the fast path",
+      "false-alarm rate low"
+    ],
+    "mode": "noids",
+    "budget_ms": 100.0
+  },
+  "fast_path": {
+    "packets_in": 24751,
+    "forwarded": 24751,
+    "forwarded_with_alert": 0,
+    "held": 0,
+    "held_reasons": {},
+    "benign_packets_held": 0,
+    "benign_packets_in": 24751,
+    "benign_held_reasons": {},
+    "critical_forwarded": 12530,
+    "critical_held": 0,
+    "critical_failed_checks_forwarded_anyway": 0,
+    "fwd_latency_us_p50": 5.05,
+    "fwd_latency_us_p95": 7.91,
+    "fwd_latency_us_p99": 19.61,
+    "fwd_latency_us_max": 1517.9
+  },
+  "detection": {
+    "windows": 0
+  },
+  "response": {
+    "alerts": 0,
+    "restricted": 0,
+    "alert_only_patient_critical": 0,
+    "alerts_on_benign_truth": 0,
+    "explained": 0
+  },
+  "resources": {
+    "cpu_mean": 0.0,
+    "cpu_max": 0.0,
+    "samples": 0,
+    "tier_switches": 0,
+    "switch_log": []
+  },
+  "run": {
+    "elapsed_s": 30.0,
+    "server_received": 24751,
+    "explanations_done": 0,
+    "explanations_skipped_rate_limit": 0,
+    "watch_events": 0,
+    "repeat_alerts_suppressed": 0,
+    "final_tier": null,
+    "explainer_warmup_ms": 0.0
+  },
+  "timeline": []
+}

@@ -1,0 +1,323 @@
+{
+  "meta": {
+    "scenario": "S6",
+    "title": "Forced overload (CPU hog) + compromised critical device",
+    "model_set": "ciciomt",
+    "duration_s": 30.0,
+    "synthetic_data": true,
+    "seed": 0,
+    "started": "2026-10-26 15:06:38",
+    "notes": "Busy threads steal CPU/GIL from 30% to 70% of the run; infusion-02 is patient-critical and compromised.",
+    "checks": [
+      "FAILSAFE entered and recovered",
+      "zero patient-critical packets dropped"
+    ],
+    "mode": "tiered",
+    "budget_ms": 100.0
+  },
+  "fast_path": {
+    "packets_in": 70446,
+    "forwarded": 20083,
+    "forwarded_with_alert": 7092,
+    "held": 50363,
+    "held_reasons": {
+      "quarantined": 50363,
+      "rate_limit": 7092
+    },
+    "benign_packets_held": 0,
+    "benign_packets_in": 7566,
+    "benign_held_reasons": {},
+    "critical_forwarded": 16180,
+    "critical_held": 0,
+    "critical_failed_checks_forwarded_anyway": 7092,
+    "fwd_latency_us_p50": 2.29,
+    "fwd_latency_us_p95": 51.5,
+    "fwd_latency_us_p99": 69.61,
+    "fwd_latency_us_max": 2583.91
+  },
+  "detection": {
+    "windows": 7044,
+    "binary_detection_rate": 0.8984,
+    "false_alarm_rate": 0.0317,
+    "binary_accuracy": 0.9059,
+    "multiclass_accuracy": 0.5632,
+    "per_class": {
+      "BENIGN": {
+        "windows": 756,
+        "recall": 0.9683,
+        "detected_as_attack": null
+      },
+      "DDOS": {
+        "windows": 3146,
+        "recall": 0.6033,
+        "detected_as_attack": 0.9021
+      },
+      "DOS": {
+        "windows": 3142,
+        "recall": 0.4255,
+        "detected_as_attack": 0.8947
+      }
+    },
+    "lag_ms_p50": 5.0,
+    "lag_ms_p95": 48.995,
+    "lag_ms_p99": 110.219,
+    "lag_ms_max": 173.472,
+    "deadline_miss_rate": 0.0153,
+    "inference_ms_p50": 0.0765,
+    "windows_by_tier": {
+      "FULL": 1623,
+      "FAILSAFE": 1692,
+      "MINIMAL": 3592,
+      "REDUCED": 137
+    },
+    "windows_by_path": {
+      "ml": 5275,
+      "rules": 1769
+    },
+    "windows_dropped_queue_full": 0,
+    "windows_unprocessed_at_stop": 0
+  },
+  "response": {
+    "alerts": 5,
+    "restricted": 4,
+    "alert_only_patient_critical": 1,
+    "alerts_on_benign_truth": 0,
+    "explained": 5
+  },
+  "resources": {
+    "cpu_mean": 30.5,
+    "cpu_max": 53.2,
+    "samples": 27,
+    "tier_switches": 6,
+    "switch_log": [
+      {
+        "t": 2036.805860476,
+        "from": "FULL",
+        "to": "FAILSAFE",
+        "reason": "p95 114.5 ms > budget",
+        "cpu": 48.4,
+        "p95_ms": 114.46,
+        "t_rel": 9.27
+      },
+      {
+        "t": 2039.294755324,
+        "from": "FAILSAFE",
+        "to": "MINIMAL",
+        "reason": "recovered: latency in budget, detector healthy",
+        "cpu": 47.5,
+        "p95_ms": 30.63,
+        "t_rel": 11.76
+      },
+      {
+        "t": 2046.462887801,
+        "from": "MINIMAL",
+        "to": "REDUCED",
+        "reason": "cpu 50% < 60 for dwell",
+        "cpu": 49.8,
+        "p95_ms": 38.3,
+        "t_rel": 18.92
+      },
+      {
+        "t": 2047.556166921,
+        "from": "REDUCED",
+        "to": "FAILSAFE",
+        "reason": "p95 152.4 ms > budget",
+        "cpu": 49.9,
+        "p95_ms": 152.39,
+        "t_rel": 20.02
+      },
+      {
+        "t": 2048.664168074,
+        "from": "FAILSAFE",
+        "to": "MINIMAL",
+        "reason": "recovered: latency in budget, detector healthy",
+        "cpu": 53.2,
+        "p95_ms": 38.04,
+        "t_rel": 21.13
+      },
+      {
+        "t": 2054.713165223,
+        "from": "MINIMAL",
+        "to": "REDUCED",
+        "reason": "cpu 4% < 60 for dwell",
+        "cpu": 4.5,
+        "p95_ms": 1.17,
+        "t_rel": 27.17
+      }
+    ]
+  },
+  "run": {
+    "elapsed_s": 30.0,
+    "server_received": 20083,
+    "explanations_done": 5,
+    "explanations_skipped_rate_limit": 0,
+    "watch_events": 1324,
+    "repeat_alerts_suppressed": 344,
+    "final_tier": "REDUCED",
+    "explainer_warmup_ms": 646.9
+  },
+  "timeline": [
+    {
+      "t": 0.0,
+      "cpu": 6.0,
+      "p95_ms": 1.33,
+      "queue": 0
+    },
+    {
+      "t": 1.0,
+      "cpu": 5.5,
+      "p95_ms": 1.74,
+      "queue": 0
+    },
+    {
+      "t": 2.0,
+      "cpu": 5.5,
+      "p95_ms": 1.7,
+      "queue": 0
+    },
+    {
+      "t": 3.0,
+      "cpu": 6.0,
+      "p95_ms": 1.49,
+      "queue": 0
+    },
+    {
+      "t": 4.0,
+      "cpu": 18.5,
+      "p95_ms": 3.06,
+      "queue": 0
+    },
+    {
+      "t": 5.01,
+      "cpu": 26.4,
+      "p95_ms": 2.76,
+      "queue": 0
+    },
+    {
+      "t": 6.01,
+      "cpu": 26.9,
+      "p95_ms": 4.67,
+      "queue": 0
+    },
+    {
+      "t": 7.01,
+      "cpu": 28.4,
+      "p95_ms": 2.71,
+      "queue": 0
+    },
+    {
+      "t": 8.02,
+      "cpu": 29.8,
+      "p95_ms": 3.22,
+      "queue": 1
+    },
+    {
+      "t": 9.27,
+      "cpu": 48.4,
+      "p95_ms": 114.46,
+      "queue": 3
+    },
+    {
+      "t": 10.48,
+      "cpu": 47.8,
+      "p95_ms": 114.46,
+      "queue": 10
+    },
+    {
+      "t": 11.76,
+      "cpu": 47.5,
+      "p95_ms": 30.63,
+      "queue": 3
+    },
+    {
+      "t": 12.93,
+      "cpu": 49.6,
+      "p95_ms": 28.62,
+      "queue": 11
+    },
+    {
+      "t": 14.26,
+      "cpu": 51.7,
+      "p95_ms": 50.99,
+      "queue": 0
+    },
+    {
+      "t": 15.46,
+      "cpu": 48.1,
+      "p95_ms": 40.9,
+      "queue": 0
+    },
+    {
+      "t": 16.58,
+      "cpu": 48.9,
+      "p95_ms": 40.9,
+      "queue": 4
+    },
+    {
+      "t": 17.86,
+      "cpu": 49.0,
+      "p95_ms": 40.2,
+      "queue": 0
+    },
+    {
+      "t": 18.92,
+      "cpu": 49.8,
+      "p95_ms": 38.3,
+      "queue": 3
+    },
+    {
+      "t": 20.02,
+      "cpu": 49.9,
+      "p95_ms": 152.39,
+      "queue": 5
+    },
+    {
+      "t": 21.13,
+      "cpu": 53.2,
+      "p95_ms": 38.04,
+      "queue": 0
+    },
+    {
+      "t": 22.14,
+      "cpu": 52.9,
+      "p95_ms": 21.38,
+      "queue": 2
+    },
+    {
+      "t": 23.17,
+      "cpu": 32.5,
+      "p95_ms": 1.58,
+      "queue": 0
+    },
+    {
+      "t": 24.17,
+      "cpu": 18.9,
+      "p95_ms": 1.18,
+      "queue": 0
+    },
+    {
+      "t": 25.17,
+      "cpu": 8.5,
+      "p95_ms": 1.24,
+      "queue": 0
+    },
+    {
+      "t": 26.17,
+      "cpu": 5.0,
+      "p95_ms": 1.2,
+      "queue": 0
+    },
+    {
+      "t": 27.17,
+      "cpu": 4.5,
+      "p95_ms": 1.17,
+      "queue": 0
+    },
+    {
+      "t": 28.18,
+      "cpu": 5.5,
+      "p95_ms": 1.25,
+      "queue": 0
+    }
+  ]
+}
