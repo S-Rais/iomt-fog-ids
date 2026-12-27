@@ -6,7 +6,7 @@
 <title>SENTINEL-FOG · IoMT Intrusion Detection Command Centre</title>
 <style>
 :root{
-  --bg:#04070f; --bg2:#070c1a; --panel:rgba(14,22,44,.62); --line:rgba(120,170,255,.14);
+  --bg:#04070f; --bg2:#070c1a; --panel:rgba(12,19,38,.88); --line:rgba(120,170,255,.14);
   --txt:#e6eeff; --dim:#8a9bc4; --mute:#5b6a92;
   --ok:#19f5c1; --okd:rgba(25,245,193,.18); --atk:#ff3d71; --atkd:rgba(255,61,113,.18);
   --warn:#ffb020; --vio:#8b7bff; --cyan:#2fd5ff;
@@ -18,13 +18,13 @@
 html{scroll-behavior:smooth}
 body{background:var(--bg);color:var(--txt);font-family:var(--sans);overflow-x:hidden;min-height:100vh}
 body::before{content:"";position:fixed;inset:0;pointer-events:none;z-index:1;
-  background:repeating-linear-gradient(0deg,rgba(255,255,255,.018) 0 1px,transparent 1px 3px);mix-blend-mode:overlay}
+  background:repeating-linear-gradient(0deg,rgba(255,255,255,.012) 0 1px,transparent 1px 3px)}
 #bgfx{position:fixed;inset:0;z-index:0}
-.aurora{position:fixed;inset:-20%;z-index:0;pointer-events:none;filter:blur(80px);opacity:.55;
+.aurora{position:fixed;inset:0;z-index:0;pointer-events:none;opacity:.55;
   background:radial-gradient(40% 35% at 15% 20%,rgba(25,245,193,.20),transparent 70%),
              radial-gradient(35% 30% at 85% 15%,rgba(139,123,255,.22),transparent 70%),
              radial-gradient(40% 40% at 70% 90%,rgba(255,61,113,.12),transparent 70%);
-  animation:drift 22s ease-in-out infinite alternate}
+}
 @keyframes drift{to{transform:translate3d(4%,-3%,0) rotate(6deg)}}
 .wrap{position:relative;z-index:2;max-width:1680px;margin:0 auto;padding:0 28px 60px}
 
@@ -45,7 +45,7 @@ body::before{content:"";position:fixed;inset:0;pointer-events:none;z-index:1;
 
 /* ---------- header ---------- */
 header{display:flex;align-items:center;gap:22px;padding:22px 0 18px;position:sticky;top:0;z-index:20;
-  background:linear-gradient(180deg,rgba(4,7,15,.96) 60%,rgba(4,7,15,0));backdrop-filter:blur(6px)}
+  background:linear-gradient(180deg,rgba(4,7,15,.97) 60%,rgba(4,7,15,0))}
 .logo{width:46px;height:46px;position:relative;flex:none}
 .logo svg{width:100%;height:100%;filter:drop-shadow(0 0 10px var(--ok))}
 .logo svg polygon{animation:spin 14s linear infinite;transform-origin:50% 50%}
@@ -64,7 +64,7 @@ nav a:hover,nav a.on{color:#fff;border-color:var(--line);background:rgba(255,255
 
 /* ---------- panels ---------- */
 .panel{position:relative;background:var(--panel);border:1px solid var(--line);border-radius:18px;padding:18px 20px;
-  backdrop-filter:blur(14px);-webkit-backdrop-filter:blur(14px);overflow:hidden;transform-style:preserve-3d;
+  overflow:hidden;transform-style:preserve-3d;
   transition:transform .25s ease,border-color .3s,box-shadow .3s}
 .panel::before{content:"";position:absolute;inset:0;pointer-events:none;border-radius:inherit;
   background:radial-gradient(420px circle at var(--mx,50%) var(--my,50%),rgba(47,213,255,.10),transparent 45%);opacity:0;transition:opacity .3s}
@@ -224,6 +224,7 @@ footer kbd{font:11px var(--mono);border:1px solid var(--line);border-bottom-widt
 .reveal{opacity:0;transform:translateY(26px);transition:opacity .9s ease,transform .9s cubic-bezier(.2,.8,.2,1)}
 .reveal.in{opacity:1;transform:none}
 .present header nav,.present .aurora{display:none}
+.lite .aurora,.lite #bgfx{display:none}.lite .glowborder::after{animation:none;opacity:.5}.lite body::before{display:none}
 @media (max-width:1300px){.kpis{grid-template-columns:repeat(3,1fr)}.cmd{grid-template-columns:1fr}.lab2,.show{grid-template-columns:1fr}.tiers{grid-template-columns:repeat(2,1fr)}nav{display:none}}
 </style>
 </head>
@@ -316,7 +317,7 @@ footer kbd{font:11px var(--mono);border:1px solid var(--line);border-bottom-widt
 </section>
 
 <footer><div>SENTINEL-FOG · Major Project Phase-1 · Syed Rais (R23EH130) · REVA University · Guide: Dr. Supreeth S<br>Replay of recorded runs (reports/runs/*/metrics.sqlite) and test-split benchmarks (models/ciciomt). Not connected to live hospital traffic.</div>
-<div><kbd>Space</kbd> play/pause &nbsp; <kbd>1</kbd>–<kbd>6</kbd> scenario &nbsp; <kbd>T</kbd>/<kbd>F</kbd>/<kbd>N</kbd> mode &nbsp; <kbd>P</kbd> presentation mode</div></footer>
+<div><kbd>Space</kbd> play/pause &nbsp; <kbd>1</kbd>–<kbd>6</kbd> scenario &nbsp; <kbd>T</kbd>/<kbd>F</kbd>/<kbd>N</kbd> mode &nbsp; <kbd>P</kbd> presentation mode &nbsp; <kbd>L</kbd> lite mode</div></footer>
 </div>
 
 <script src="data.js"></script>
@@ -330,7 +331,10 @@ const C = {ok:"#19f5c1", atk:"#ff3d71", warn:"#ffb020", vio:"#8b7bff", cyan:"#2f
 const TIERS = ["FULL","REDUCED","MINIMAL","FAILSAFE"];
 const fmt = (v, d=0) => v==null||v==="-"||v==="n/a" ? "–" : Number(v).toLocaleString("en-US",{minimumFractionDigits:d,maximumFractionDigits:d});
 const lerp=(a,b,t)=>a+(b-a)*t, clamp=(v,a,b)=>Math.max(a,Math.min(b,v));
-function fit(cv){const r=cv.getBoundingClientRect(),dp=Math.min(2,devicePixelRatio||1);cv.width=Math.max(1,r.width*dp);cv.height=Math.max(1,r.height*dp);const x=cv.getContext("2d");x.setTransform(dp,0,0,dp,0,0);return [x,r.width,r.height];}
+const DPR=Math.min(1.5,devicePixelRatio||1);let RESIZE_GEN=0;addEventListener("resize",()=>RESIZE_GEN++);
+function fit(cv){const r=cv.getBoundingClientRect();cv.width=Math.max(1,Math.round(r.width*DPR));cv.height=Math.max(1,Math.round(r.height*DPR));const x=cv.getContext("2d");x.setTransform(DPR,0,0,DPR,0,0);cv.__fit=[x,r.width,r.height,RESIZE_GEN];return [x,r.width,r.height];}
+function fitC(cv){const f=cv.__fit;if(f&&f[3]===RESIZE_GEN){f[0].setTransform(DPR,0,0,DPR,0,0);f[0].clearRect(0,0,f[1],f[2]);return [f[0],f[1],f[2]];}return fit(cv);}
+let LITE=false;
 
 if(!D){document.body.innerHTML='<div style="padding:60px;font:16px Segoe UI;color:#fff">data.js not found. Run <code>python scripts/build_dashboard_data.py</code> first.</div>';throw new Error("no data");}
 
@@ -365,15 +369,15 @@ $("#boot").addEventListener("click",endBoot);
 /* ================= background particles ================= */
 (function bg(){
   const cv=$("#bgfx");let x,w,h,P=[];
-  function rs(){[x,w,h]=fit(cv);P=Array.from({length:Math.round(w*h/26000)},()=>({x:Math.random()*w,y:Math.random()*h,vx:(Math.random()-.5)*.25,vy:(Math.random()-.5)*.25,r:Math.random()*1.4+.4}));}
+  function rs(){[x,w,h]=fit(cv);P=Array.from({length:Math.min(70,Math.round(w*h/30000))},()=>({x:Math.random()*w,y:Math.random()*h,vx:(Math.random()-.5)*.25,vy:(Math.random()-.5)*.25,r:Math.random()*1.4+.4}));}
   rs();addEventListener("resize",rs);let mx=-999,my=-999;addEventListener("mousemove",e=>{mx=e.clientX;my=e.clientY;});
-  (function f(){x.clearRect(0,0,w,h);
+  let fr=0;(function f(){requestAnimationFrame(f);if((fr++)&1)return;x.clearRect(0,0,w,h);if(LITE||document.hidden)return;
     for(const p of P){p.x+=p.vx;p.y+=p.vy;if(p.x<0||p.x>w)p.vx*=-1;if(p.y<0||p.y>h)p.vy*=-1;
       const dm=Math.hypot(p.x-mx,p.y-my);if(dm<140){p.x+=(p.x-mx)/dm*.6;p.y+=(p.y-my)/dm*.6;}
       x.fillStyle="rgba(120,200,255,.5)";x.beginPath();x.arc(p.x,p.y,p.r,0,7);x.fill();}
     for(let i=0;i<P.length;i++)for(let j=i+1;j<P.length;j++){const a=P[i],b=P[j],d=Math.hypot(a.x-b.x,a.y-b.y);
       if(d<110){x.strokeStyle=`rgba(47,213,255,${.09*(1-d/110)})`;x.lineWidth=1;x.beginPath();x.moveTo(a.x,a.y);x.lineTo(b.x,b.y);x.stroke();}}
-    requestAnimationFrame(f);})();
+    })();
 })();
 
 /* ================= header ECG + clock ================= */
@@ -382,7 +386,7 @@ $("#boot").addEventListener("click",endBoot);
   const beat=t=>{t%=1;if(t<.08)return Math.sin(t/.08*Math.PI)*.12;if(t<.14)return 0;if(t<.16)return -.15;if(t<.2)return 1;if(t<.23)return -.35;if(t<.3)return 0;if(t<.45)return Math.sin((t-.3)/.15*Math.PI)*.22;return 0;};
   let off=0;(function f(){off+=.006*(window.__hr||1);x.clearRect(0,0,w,h);
     const g=x.createLinearGradient(0,0,w,0);g.addColorStop(0,"rgba(25,245,193,0)");g.addColorStop(.85,"rgba(25,245,193,.9)");g.addColorStop(1,"#fff");
-    x.strokeStyle=g;x.lineWidth=1.8;x.shadowColor=C.ok;x.shadowBlur=8;x.beginPath();
+    x.strokeStyle=g;x.lineWidth=1.8;x.beginPath();
     for(let i=0;i<=w;i+=2){const v=beat(i/150+off);const y=h/2-v*h*.42;i?x.lineTo(i,y):x.moveTo(i,y);}x.stroke();x.shadowBlur=0;requestAnimationFrame(f);})();
   setInterval(()=>{$("#clock").textContent=new Date().toLocaleTimeString("en-GB");},1000);
 })();
@@ -489,7 +493,7 @@ function stepTopo(dtSim){
       if(p.kind==="atk"){if(S.mode==="noids"){p.dest="ehr";}else if(st==="lock"){p.dest="vault";topo.bursts.push({x:topo.gw.x,y:topo.gw.y,r:0,c:C.atk});}else if(d&&d.crit){p.dest="ehr";p.kind="crit";}else{p.dest="ehr";p.kind="atk";}}
       else p.dest="ehr";}
   }
-  topo.parts=topo.parts.filter(p=>!(p.leg===1&&p.k>=1));if(topo.parts.length>900)topo.parts.splice(0,topo.parts.length-900);
+  topo.parts=topo.parts.filter(p=>!(p.leg===1&&p.k>=1));if(topo.parts.length>320)topo.parts.splice(0,topo.parts.length-320);
 }
 function drawTopo(now){
   const x=tx;x.clearRect(0,0,tw,th);const gw=topo.gw,tier=curTier(),tc=tier?C[tier]:C.mute;
@@ -505,8 +509,7 @@ function drawTopo(now){
   for(const p of topo.parts){let pos;
     if(p.leg===0){pos=bez({x:p.sx,y:p.sy},gw,{x:(p.sx+gw.x)/2,y:(p.sy+gw.y)/2-20+p.j},p.k);}
     else{const T=p.dest==="vault"?topo.vault:topo.ehr;pos=bez(gw,T,{x:(gw.x+T.x)/2,y:p.dest==="vault"?T.y+10:T.y-30+p.j},p.k);}
-    const col=p.kind==="atk"?C.atk:p.kind==="crit"?C.warn:C.ok;const r=p.kind==="ok"?2.2:2.8;
-    x.fillStyle=col;x.shadowColor=col;x.shadowBlur=10;x.beginPath();x.arc(pos[0],pos[1],r,0,7);x.fill();}
+    const spr=SPR[p.kind]||SPR.ok;const sz=p.kind==="ok"?14:17;x.drawImage(spr,pos[0]-sz/2,pos[1]-sz/2,sz,sz);}
   x.shadowBlur=0;x.globalCompositeOperation="source-over";
   // bursts
   for(const bu of topo.bursts){bu.r+=2.2;x.strokeStyle=`rgba(255,61,113,${Math.max(0,1-bu.r/70)})`;x.lineWidth=2;x.beginPath();x.arc(bu.x,bu.y,34+bu.r,0,7);x.stroke();}
@@ -516,7 +519,7 @@ function drawTopo(now){
   for(const d of topo.nodes){d.pulse*=.9;const isA=d.id.startsWith("attacker");
     const col=d.state==="lock"?C.atk:d.state==="alert"?C.warn:d.state==="hot"?C.atk:isA?"#c2486a":C.ok;
     const R=15+d.pulse*3;
-    x.fillStyle="rgba(6,12,26,.9)";x.strokeStyle=col;x.lineWidth=2;x.shadowColor=col;x.shadowBlur=12+d.pulse*14;
+    x.fillStyle="rgba(6,12,26,.9)";x.strokeStyle=col;x.lineWidth=2;x.shadowColor=col;x.shadowBlur=LITE?0:6+d.pulse*8;
     x.beginPath();x.arc(d.x,d.y,R,0,7);x.fill();x.stroke();x.shadowBlur=0;
     if(d.crit){x.strokeStyle="rgba(255,176,32,.7)";x.lineWidth=1;x.setLineDash([2,3]);x.beginPath();x.arc(d.x,d.y,R+5,now/600,now/600+5.5);x.stroke();x.setLineDash([]);}
     x.fillStyle=col;x.font="13px Segoe UI Emoji, Segoe UI, sans-serif";x.fillText(d.state==="lock"?"🔒":devIcon(d.id),d.x,d.y+1);
@@ -579,7 +582,7 @@ function drawTimeline(){if(!TL.base)return;const{x,w,h,pad,W,H,dur}=TL;x.clearRe
 
 /* ================= gauges ================= */
 let rT={v:0},cT={v:0},lT={v:0};
-function drawReactor(now){const cv=$("#reactor");if(!cv.__f){cv.__f=1;}const[x,w,h]=fit(cv);const cx=w/2,cy=h*.6,R=Math.min(w*.42,h*.62);
+function drawReactor(now){const cv=$("#reactor");if(!cv.__f){cv.__f=1;}const[x,w,h]=fitC(cv);const cx=w/2,cy=h*.6,R=Math.min(w*.42,h*.62);
   const tier=curTier();const idx=tier?TIERS.indexOf(tier):-1;rT.v=lerp(rT.v,idx<0?-.5:idx,.08);
   const a0=Math.PI*1.08,a1=Math.PI*1.92,seg=(a1-a0)/4;
   TIERS.forEach((t,i)=>{const s=a0+seg*i+.03,e=s+seg-.06,on=i===idx;
@@ -594,7 +597,7 @@ function drawReactor(now){const cv=$("#reactor");if(!cv.__f){cv.__f=1;}const[x,w
   const nf={FULL:44,REDUCED:15,MINIMAL:8,FAILSAFE:"4 rules"}[tier];
   x.fillStyle="#fff";x.font="800 26px Segoe UI";x.fillText(tier||"OFF",cx,cy+38);x.fillStyle=C.dim;x.font="11px Consolas";x.fillText(tier?(typeof nf==="number"?nf+" features":nf):"no detection",cx,cy+56);
   $("#tierTag").textContent=tier?tier+" · "+(typeof nf==="number"?nf+" features":nf):"IDS disabled";}
-function drawRing(id,val,max,label,col,st){const cv=$(id);const[x,w,h]=fit(cv);const cx=w/2,cy=h/2-6,R=Math.min(w,h)*.36;st.v=lerp(st.v,val,.1);
+function drawRing(id,val,max,label,col,st){const cv=$(id);const[x,w,h]=fitC(cv);const cx=w/2,cy=h/2-6,R=Math.min(w,h)*.36;st.v=lerp(st.v,val,.1);
   const k=clamp(st.v/max,0,1);x.strokeStyle="rgba(255,255,255,.06)";x.lineWidth=10;x.beginPath();x.arc(cx,cy,R,0,7);x.stroke();
   const c=typeof col==="function"?col(st.v):col;x.strokeStyle=c;x.lineCap="round";x.shadowColor=c;x.shadowBlur=16;x.beginPath();x.arc(cx,cy,R,-Math.PI/2,-Math.PI/2+k*Math.PI*2);x.stroke();x.shadowBlur=0;
   x.fillStyle="#fff";x.font="800 19px Segoe UI";x.textAlign="center";x.textBaseline="middle";x.fillText(label(st.v),cx,cy);x.textBaseline="alphabetic";}
@@ -620,6 +623,10 @@ function flash(k){const e=$("#edge");e.className=k;setTimeout(()=>e.className=""
 function toast(col,t,s){const el=document.createElement("div");el.className="toast";el.innerHTML=`<i style="background:${col};box-shadow:0 0 12px ${col}"></i><div><b>${t}</b><span>${s}</span></div>`;
   $("#toasts").appendChild(el);while($("#toasts").children.length>3)$("#toasts").firstChild.remove();setTimeout(()=>{el.classList.add("out");setTimeout(()=>el.remove(),400);},3800);}
 
+/* ================= glow sprites (cheap glow) ================= */
+const SPR={};[["ok",C.ok],["atk",C.atk],["crit",C.warn]].forEach(([k,c])=>{const cv=document.createElement("canvas");cv.width=cv.height=32;const g=cv.getContext("2d");
+  const gr=g.createRadialGradient(16,16,0,16,16,16);gr.addColorStop(0,"#fff");gr.addColorStop(.18,c);gr.addColorStop(.45,c+"66");gr.addColorStop(1,c+"00");g.fillStyle=gr;g.fillRect(0,0,32,32);SPR[k]=cv;});
+let CMD_VISIBLE=true;new IntersectionObserver(es=>es.forEach(e=>CMD_VISIBLE=e.isIntersecting),{threshold:0}).observe(document.querySelector("#command"));
 /* ================= main loop ================= */
 let last=performance.now();
 function loop(now){const dt=Math.min(.05,(now-last)/1000);last=now;
@@ -630,12 +637,13 @@ function loop(now){const dt=Math.min(.05,(now-last)/1000);last=now;
     const al=r.alerts||[];while(S.alIdx<al.length&&al[S.alIdx].t<=S.t){addAlert(al[S.alIdx],true);S.alIdx++;refreshDeviceStates();}
     const sw=r.switches||[];while(S.swIdx<sw.length&&sw[S.swIdx].t<=S.t){addSwitch(sw[S.swIdx],true);S.swIdx++;}
     if(S.playing){const b=curBin();if(b&&b!==S._lb){S._lb=b;S.det+=b.detected;S.ben+=b.benign;}}
-    stepTopo(dtSim);drawTopo(now);drawTimeline();
+    stepTopo(dtSim);if(CMD_VISIBLE){drawTopo(now);drawTimeline();}
     const res=curRes()||{cpu:0,p95:0};const b=curBin()||{};
-    drawReactor(now);
+    if(CMD_VISIBLE){drawReactor(now);
     drawRing("#cpuRing",S.mode==="noids"?0:res.cpu||0,100,v=>Math.round(v)+"%",v=>v>80?C.atk:v>60?C.warn:C.cyan,cT);
     const lag=S.mode==="noids"?0:(b.p95!=null?b.p95:0);
-    drawRing("#lagRing",lag,100,v=>v>=1000?(v/1000).toFixed(1)+"s":v>=10?Math.round(v)+"ms":v.toFixed(1)+"ms",v=>v>100?C.atk:v>50?C.warn:C.ok,lT);
+    drawRing("#lagRing",lag,100,v=>v>=1000?(v/1000).toFixed(1)+"s":v>=10?Math.round(v)+"ms":v.toFixed(1)+"ms",v=>v>100?C.atk:v>50?C.warn:C.ok,lT);}
+    if(now-(S._ui||0)<100){requestAnimationFrame(loop);return;}S._ui=now;
     $("#cDet").textContent=fmt(S.det);$("#cBen").textContent=fmt(S.ben);$("#cCrit").textContent=fmt(r.summary.fast_path?.critical_held||0);
     $("#tNow").textContent=S.t.toFixed(1)+" s";$("#scrub").value=S.t/dur*1000;
     const fp=r.summary.fast_path||{},de=r.summary.detection||{};
@@ -702,6 +710,7 @@ addEventListener("keydown",e=>{if(!booted)return;if(e.target.tagName==="INPUT")r
   if(e.code==="Space"){e.preventDefault();setPlay(!S.playing);}
   const n=+e.key;if(n>=1&&n<=9&&scenarios[n-1])load(scenarios[n-1],S.mode);
   if(e.key==="t")load(S.scen,"tiered");if(e.key==="f")load(S.scen,"full");if(e.key==="n")load(S.scen,"noids");
+  if(e.key==="l"){LITE=!LITE;document.body.classList.toggle("lite",LITE);toast(C.cyan,LITE?"Lite mode on":"Lite mode off","fewer background effects for slow laptops / projectors");}
   if(e.key==="p"){document.body.classList.toggle("present");if(document.body.classList.contains("present"))document.documentElement.requestFullscreen?.();else document.exitFullscreen?.();}
 });
 
